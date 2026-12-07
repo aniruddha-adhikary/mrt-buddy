@@ -271,7 +271,6 @@ Uses Koin for dependency injection:
 - **AGP 9.0+ KMP workaround**: `gradle.properties` sets `android.builtInKotlin=false` and `android.newDsl=false` because AGP 9.0 dropped compatibility between `com.android.application` and the Kotlin Multiplatform plugin. Removing these flags will break the build. Proper fix (not yet done): migrate to `com.android.kotlin.multiplatform.library`, but that's a library plugin and the app module needs a different migration path.
 - **compileSdk 37 warning**: `android.suppressUnsupportedCompileSdk=37` silences the "not tested" warning from AGP for SDK 37. Remove once AGP officially lists 37 as supported.
 - **Version bumps**: When releasing, update BOTH `composeApp/build.gradle.kts` (`versionCode`/`versionName`) AND `iosApp/iosApp/Info.plist` (`CFBundleVersion`/`CFBundleShortVersionString`). They are not linked.
-- **JogAmp repository**: `settings.gradle.kts` declares `https://jogamp.org/deployment/maven` (scoped to `org.jogamp.*`) because `compose-webview-multiplatform` transitively needs JOGL artifacts that are absent from Maven Central; without it `:composeApp:lintDebug` fails to resolve `debugLintChecksClasspath`.
 
 ## Contribution Guidelines
 
