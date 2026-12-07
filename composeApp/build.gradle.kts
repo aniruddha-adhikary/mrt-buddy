@@ -62,7 +62,6 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
 
-            api(libs.compose.webview.multiplatform)
             implementation(libs.multiplatform.markdown.renderer)
 
             implementation(libs.coil.compose)
