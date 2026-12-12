@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         enableEdgeToEdge()
 
-        // TODO will be removed once code structure and dependancy injection is intruduced
+        // TODO will be removed once code structure and dependency injection is intruduced
 
         Napier.d("App Running.....")
 
