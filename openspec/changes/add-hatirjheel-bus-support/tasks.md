@@ -7,6 +7,7 @@
   - 28 → FDC (HJ)
 - [x] 1.2 Update unknown station fallback from "Unknown Station (code)" to "Unknown (code)"
 - [x] 1.3 Fix translation fallback to return station name instead of empty string
+- [x] 1.4 Add remaining Hatirjheel codes (10 → Modhubag, 22 → Kunipara, 25 → Bou Bazar) and resolve codes by transaction type
 
 ## 2. Transaction Type Detection
 - [x] 2.1 Add granular transaction type variants to `TransactionType`:

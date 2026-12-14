@@ -33,6 +33,23 @@ class TransactionParserTest {
     }
 
     @Test
+    fun parseBlockUsesHeaderToResolveCodesSharedByBusAndMetro() {
+        val timestamp = FelicaFixtures.encodeTimestamp(yearOffset = 25, month = 7, day = 27, hour = 11)
+        val busBlock =
+            FelicaFixtures.block(FelicaFixtures.BUS_END_HEADER, timestamp, fromStation = 22, toStation = 25, balance = 113)
+        val metroBlock =
+            FelicaFixtures.block(FelicaFixtures.METRO_HEADER, timestamp, fromStation = 25, toStation = 10, balance = 113)
+
+        val bus = TransactionParser.parseTransactionBlock(busBlock, baseYear)
+        val metro = TransactionParser.parseTransactionBlock(metroBlock, baseYear)
+
+        assertEquals("Kunipara (HJ)", bus.fromStation)
+        assertEquals("Bou Bazar (HJ)", bus.toStation)
+        assertEquals("Dhaka University", metro.fromStation)
+        assertEquals("Motijheel", metro.toStation)
+    }
+
+    @Test
     fun parseBlockRejectsWrongSize() {
         assertFailsWith<IllegalArgumentException> {
             TransactionParser.parseTransactionBlock(ByteArray(15), baseYear)

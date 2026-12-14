@@ -19,10 +19,11 @@ import mrtbuddy.composeapp.generated.resources.shewrapara
 import mrtbuddy.composeapp.generated.resources.uttaraCenter
 import mrtbuddy.composeapp.generated.resources.uttaraNorth
 import mrtbuddy.composeapp.generated.resources.uttaraSouth
+import net.adhikary.mrtbuddy.model.TransactionType
 import org.jetbrains.compose.resources.stringResource
 
 object StationService {
-    private val stationMap =
+    private val metroStations =
         mapOf(
             10 to "Motijheel",
             20 to "Bangladesh Secretariat",
@@ -40,18 +41,39 @@ object StationService {
             80 to "Uttara South",
             85 to "Uttara Center",
             90 to "Uttara North",
-            // Hatirjheel Bus Stations
+        )
+
+    // Codes 10 and 25 are shared with metro stations, so bus lookups must not use the metro map.
+    private val hatirjheelBusStations =
+        mapOf(
+            10 to "Modhubag (HJ)",
             13 to "Mohanagar (HJ)",
             16 to "Rampura (HJ)",
             17 to "Badda (HJ)",
             19 to "Police Plaza (HJ)",
+            22 to "Kunipara (HJ)",
+            25 to "Bou Bazar (HJ)",
             28 to "FDC (HJ)",
-            // ?? to "Modhubag (HJ)"
-            // ?? to "Bou bazar (HJ)",
-            // ?? to "Kunipara (HJ)",
         )
 
-    fun getStationName(code: Int): String = stationMap.getOrElse(code) { "Unknown ($code)" }
+    /**
+     * Resolves a station code to a name. Bus headers use only the Hatirjheel map; every other
+     * type tries metro first, then Hatirjheel for codes the metro does not use.
+     */
+    fun getStationName(
+        code: Int,
+        type: TransactionType = TransactionType.CommuteUnknown,
+    ): String {
+        val isHatirjheelBus =
+            type == TransactionType.CommuteHatirjheelBusStart || type == TransactionType.CommuteHatirjheelBusEnd
+        val name =
+            if (isHatirjheelBus) {
+                hatirjheelBusStations[code]
+            } else {
+                metroStations[code] ?: hatirjheelBusStations[code]
+            }
+        return name ?: "Unknown ($code)"
+    }
 
     @Composable
     fun translate(stationName: String): String {
