@@ -54,13 +54,13 @@ This allows future UI differentiation (icons, colors) per transit type.
 
 ## Risks / Trade-offs
 - **Risk**: Unknown headers may exist → **Mitigation**: Default to `CommuteUnknown` which displays as a regular commute
-- **Risk**: Station codes may conflict between systems → **Mitigation**: Currently codes don't overlap; if they do, header detection would determine system
+- **Risk**: Station codes conflict between systems (Modhubag = 10 = Motijheel, Bou Bazar = 25 = Dhaka University) → **Mitigation**: the parser passes `TransactionType.fromHeader()` into `getStationName`; bus headers use only the Hatirjheel map
 - **Trade-off**: More complex enum vs. simpler boolean → Accepted for future extensibility
 
 ## Resolved Issues
 - **Hatirjheel refund showing as "Balance Update"**: Fixed by header-based detection. Bus exit (`42 D6 30 00`) now shows as `CommuteHatirjheelBusEnd` with route display.
 
 ## Open Questions
-- What are the remaining Hatirjheel station codes? (Modhubag, Bou bazar, Kunipara are unknown)
+- Should a bus start (max-fare deduction) and its bus end (refund) be shown as one row? Needs real card dumps to confirm which stations each block carries.
 - Should Hatirjheel stations have Bengali translations?
 - Should the UI visually distinguish Metro vs. Bus trips (icons, colors)?

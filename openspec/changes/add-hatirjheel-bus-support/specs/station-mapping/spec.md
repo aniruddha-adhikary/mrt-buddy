@@ -26,11 +26,26 @@ The system SHALL map numeric station codes to station names.
 #### Scenario: Known Hatirjheel Bus station codes
 - **GIVEN** the station code map
 - **THEN** the following Hatirjheel Bus mappings SHALL exist:
+  - 10 → Modhubag (HJ)
   - 13 → Mohanagar (HJ)
   - 16 → Rampura (HJ)
   - 17 → Badda (HJ)
   - 19 → Police Plaza (HJ)
+  - 22 → Kunipara (HJ)
+  - 25 → Bou Bazar (HJ)
   - 28 → FDC (HJ)
+
+#### Scenario: Bus transaction with a code shared with metro
+- **GIVEN** a transaction of type `CommuteHatirjheelBusStart` or `CommuteHatirjheelBusEnd`
+- **WHEN** `getStationName(10, type)` or `getStationName(25, type)` is called
+- **THEN** the system SHALL return "Modhubag (HJ)" or "Bou Bazar (HJ)"
+- **AND** a bus code missing from the Hatirjheel map SHALL return "Unknown (code)", not a metro name
+
+#### Scenario: Non-bus transaction with a code shared with bus
+- **GIVEN** a transaction of any other type
+- **WHEN** `getStationName(10, type)` is called
+- **THEN** the system SHALL return the metro name "Motijheel"
+- **AND** codes only used by Hatirjheel (e.g., 22) SHALL still resolve to the bus stop name
 
 #### Scenario: Get station name for known code
 - **GIVEN** a known station code (e.g., 50)

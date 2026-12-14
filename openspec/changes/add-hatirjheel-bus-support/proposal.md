@@ -4,7 +4,8 @@
 The MRT Buddy app currently only supports Dhaka Metro Line 6 stations. Users who use the same FeliCa cards on the Hatirjheel Bus Rapid Transit (BRT) system cannot see meaningful station names or transaction types. This change extends support to recognize Hatirjheel bus stations and distinguish between different transit modes (Metro vs. Bus).
 
 ## What Changes
-- Add Hatirjheel Bus station codes to `StationService` (Mohanagar, Rampura, Badda, Police Plaza, FDC)
+- Add Hatirjheel Bus station codes to `StationService` (Mohanagar, Rampura, Badda, Police Plaza, FDC, Kunipara, Modhubag, Bou Bazar)
+- Resolve station codes by transit system, because Modhubag (10) and Bou Bazar (25) share codes with metro stations
 - Introduce granular `TransactionType` variants to distinguish:
   - Dhaka Metro commutes
   - Hatirjheel Bus start/end transactions
