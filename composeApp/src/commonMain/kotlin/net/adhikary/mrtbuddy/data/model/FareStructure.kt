@@ -45,7 +45,7 @@ object FareCalculator {
             // Uttara Center (1)
             Pair(1 to 1, 0), Pair(1 to 2, 20), Pair(1 to 3, 20), Pair(1 to 4, 30),
             Pair(1 to 5, 30), Pair(1 to 6, 40), Pair(1 to 7, 40), Pair(1 to 8, 50),
-            Pair(1 to 9, 60), Pair(1 to 10, 60), Pair(1 to 11, 70), Pair(1 to 12, 70),
+            Pair(1 to 9, 60), Pair(1 to 10, 60), Pair(1 to 11, 70), Pair(1 to 12, 80),
             Pair(1 to 13, 80), Pair(1 to 14, 90), Pair(1 to 15, 90), Pair(1 to 16, 100),
             // Uttara South (2)
             Pair(2 to 2, 0), Pair(2 to 3, 20), Pair(2 to 4, 20), Pair(2 to 5, 30),
@@ -60,7 +60,7 @@ object FareCalculator {
             // Mirpur 11 (4)
             Pair(4 to 4, 0), Pair(4 to 5, 20), Pair(4 to 6, 20), Pair(4 to 7, 20),
             Pair(4 to 8, 30), Pair(4 to 9, 40), Pair(4 to 10, 40), Pair(4 to 11, 50),
-            Pair(4 to 12, 60), Pair(4 to 13, 60), Pair(4 to 14, 70), Pair(4 to 15, 70),
+            Pair(4 to 12, 50), Pair(4 to 13, 60), Pair(4 to 14, 70), Pair(4 to 15, 70),
             Pair(4 to 16, 80),
             // Mirpur 10 (5)
             Pair(5 to 5, 0), Pair(5 to 6, 20), Pair(5 to 7, 20), Pair(5 to 8, 20),
